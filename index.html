@@ -206,10 +206,9 @@ form .btn{margin-top:22px}
 /* minha frase */
 .abre .selo-abre{display:inline-block;font:700 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 13px;border-radius:999px;background:var(--escuro-900);color:var(--ouro-200)}
 .abre p{margin-top:10px;font-size:15.5px;color:var(--escuro-800)}
-.frase-a{font:700 30px/1.22 var(--serifa);color:var(--tinta);margin:12px 0 14px}
-.frase-b{font:italic 600 27px/1.25 var(--serifa);color:var(--ouro-300);margin:12px 0 14px}
-.nota{font-size:15px;color:var(--escuro-600)}
-.nota-escura{font-size:15px;color:var(--suave)}
+.frase-a{font:700 30px/1.22 var(--serifa);color:var(--tinta);margin-top:12px}
+.frase-b{font:italic 600 27px/1.25 var(--serifa);color:var(--ouro-300);margin-top:12px}
+.saidas{display:flex;flex-direction:column;align-items:center}
 .coroa-bloco{margin-top:26px;text-align:center}
 .coroa{position:relative;width:150px;height:150px;margin:0 auto}
 .coroa svg{width:100%;height:100%;overflow:visible}
@@ -629,12 +628,10 @@ const cartoes = p => `
   <section class="cartao cartao-creme">
     <h2 class="rotulo-creme">Você vai dizer</h2>
     <p class="frase-a">${esc(p.fala)}</p>
-    <p class="nota">Levante e fale bem alto. Quem responder está dizendo que completa você — e é essa pessoa que vai te levar em oração.</p>
   </section>
   <section class="cartao cartao-escuro">
     <h2 class="rotulo">Você vai responder</h2>
     <p class="frase-b">${esc(p.resposta)}</p>
-    <p class="nota-escura">Quando ouvir a frase que combina com essa, levante e responda. Essa pessoa é por quem você vai orar.</p>
   </section>`;
 
 function msgCodigo(txt) {
@@ -863,7 +860,17 @@ const TELAS = {
       ${coroa(E.k)}
       <p class="dica">Seu número na roda ${esc(E.codigo)}</p>
     </div>
-    <p class="centro"><button type="button" class="link" data-ir="inicio">← Início</button></p>`;
+    <p class="saidas">
+      <button type="button" class="link" data-ir="inicio">← Início</button>
+      <button type="button" class="link" id="sair-roda">Sair da roda</button>
+    </p>`;
+  },
+  pos_frase() {
+    // sair apaga a frase deste celular; para voltar, basta entrar de novo com o código e o número
+    $("#sair-roda").onclick = () => {
+      try { localStorage.removeItem(CHAVE); } catch { /* nada salvo */ }
+      ir("inicio");
+    };
   },
 
   celular() {
@@ -940,12 +947,12 @@ document.addEventListener("click", e => {
   if (b) ir(b.dataset.ir);
 });
 
-// abertura: link de convite (#r=BELEM12), frase salva, ou início
+// abertura: o link de convite (#r=BELEM12) sempre leva a "Entrar na roda", e a pessoa digita o número de novo;
+// sem link, volta para a frase salva ou para o início
 (() => {
   const s = salvo(), h = /^#r=(.+)$/.exec(location.hash);
-  const c = h && leCodigo(h[1]);
-  if (s && (!h || (c && c.palavra + c.n === s.codigo))) return ir(s.revelado ? "frase" : "envelope", s);
-  if (h) return ir("entrar", { convite: c ? c.palavra + c.n : h[1] });
+  if (h) { const c = leCodigo(h[1]); return ir("entrar", { convite: c ? c.palavra + c.n : h[1] }); }
+  if (s) return ir(s.revelado ? "frase" : "envelope", s);
   ir("inicio");
 })();
 </script>

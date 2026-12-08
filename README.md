@@ -27,7 +27,9 @@ Não há servidor nem banco de dados. O código da roda carrega tudo que o sorte
 embaralha as frases e a ordem da corrente sempre do mesmo jeito. Por isso todos os aparelhos chegam ao mesmo resultado
 sem conversar entre si, e a roda não começa no número 1 nem segue a numeração.
 
-A frase de cada pessoa fica salva no próprio celular: ao reabrir o site, ela volta direto para a frase.
+Quem abre o link da roda cai em **Entrar na roda**, com o código já preenchido, e digita o próprio número. Como o
+sorteio é sempre o mesmo para o mesmo código, a pessoa recebe de novo a mesma frase. **Sair da roda**, embaixo da
+frase, apaga a frase do celular; para voltar, basta entrar de novo com o código e o número.
 
 ## Como editar ou aumentar a lista de frases
 
