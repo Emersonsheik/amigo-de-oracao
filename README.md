@@ -43,6 +43,17 @@ extenso:
 O total de frases é o limite de pessoas numa roda: para rodas maiores, acrescente linhas. Atenção: mudar a lista muda o
 sorteio de todas as rodas. Não edite com uma roda já distribuída.
 
+## Testes
+
+Precisam do [Node.js](https://nodejs.org). Rode depois de mexer no baralho ou no código:
+
+```bash
+node testes/logica.mjs                 # o sorteio: todas as rodas de 2 até o tamanho do baralho
+cd testes && npm i --no-save playwright-core && node navegador.mjs   # todas as telas no Chrome, sem erros de console
+```
+
+O teste de navegador usa o Google Chrome instalado no computador.
+
 ## Como publicar a sua própria cópia no GitHub Pages
 
 1. Crie um repositório público no GitHub e envie o `index.html` (e este README).
