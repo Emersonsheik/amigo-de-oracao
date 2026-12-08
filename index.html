@@ -234,6 +234,8 @@ form .btn{margin-top:22px}
 .contador{font-size:15px;color:var(--suave)}
 .contador b{font:700 20px/1 var(--serifa);color:var(--ouro-200)}
 .confirma{margin-bottom:22px}
+.desfazer{margin-top:18px}
+.link-perigo{color:var(--erro);text-decoration-color:rgba(244,165,154,.45)}
 .confirma p{color:var(--creme-100)}
 .dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .dois .btn{margin-top:14px}
@@ -740,7 +742,15 @@ const TELAS = {
     <p class="status" id="copiado" role="status"></p>
     <button type="button" class="btn btn-marrom" id="minha">${ICONE_CARTA} Pegar a minha frase</button>
     <button type="button" class="btn btn-contorno" data-ir="corrente">Ver a corrente <span class="selo-so">SÓ VOCÊ</span></button>
-    <p class="aviso-corrente">A corrente mostra quem ora por quem. Deixe essa tela só com quem conduz — se alguém da roda vir, acaba a surpresa.</p>`;
+    <p class="aviso-corrente">A corrente mostra quem ora por quem. Deixe essa tela só com quem conduz — se alguém da roda vir, acaba a surpresa.</p>
+    <p class="centro desfazer"><button type="button" class="link link-perigo" id="desfazer">Desfazer a roda</button></p>
+    <div class="cartao cartao-escuro confirma" id="confirma-desfazer" hidden>
+      <p>Desfazer a roda ${esc(codigo)}? Ela sai deste celular, junto com a sua frase dela. Quem já pegou a frase continua com ela: para sortear de novo, crie uma roda com outra palavra e mande o link novo.</p>
+      <div class="dois">
+        <button type="button" class="btn btn-contorno" id="manter">Manter</button>
+        <button type="button" class="btn btn-marrom" id="desfazer-sim">Desfazer</button>
+      </div>
+    </div>`;
   },
   pos_painel() {
     $("#copiar").onclick = async () => {
@@ -751,6 +761,18 @@ const TELAS = {
         : `Não deu para copiar sozinho. Copie este link:<span class="url">${esc(url)}</span>`;
     };
     $("#minha").onclick = () => ir("entrar", { convite: E.codigo });
+    // sem servidor, desfazer só tira a roda deste celular: o código continua gerando o mesmo sorteio
+    const conf = $("#confirma-desfazer");
+    $("#desfazer").onclick = () => { conf.hidden = false; $("#manter").focus(); };
+    $("#manter").onclick = () => { conf.hidden = true; $("#desfazer").focus(); };
+    $("#desfazer-sim").onclick = () => {
+      const s = salvo();
+      try {
+        localStorage.removeItem(CHAVE_ANF);
+        if (s && s.codigo === E.codigo) localStorage.removeItem(CHAVE);
+      } catch { /* nada salvo */ }
+      ir("inicio");
+    };
   },
 
   corrente() {
