@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#241309">
+<meta name="description" content="Amigo de oração da confraternização de Natal: cada pessoa recebe metade de uma frase, e quem completa a sua frase vai orar por você.">
+<title>À Mesa com Jesus — Amigo de Oração</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23241309'/%3E%3Cpath d='M16 3l2.6 10.4L29 16l-10.4 2.6L16 29l-2.6-10.4L3 16l10.4-2.6z' fill='%23E3BE7C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+<style>
+:root{
+  --escuro-950:#1C0E06;--escuro-900:#241309;--escuro-800:#3A2415;--escuro-700:#4A2E1A;--escuro-600:#5E3C23;
+  --creme-50:#FAF3E6;--creme-100:#F3E9D7;--creme-200:#E5D5B8;
+  --ouro-100:#F7E9C8;--ouro-200:#F0DAAE;--ouro-300:#E3BE7C;--ouro-400:#CE9A45;--ouro-500:#A9772E;
+  --selo:#8E2B21;--ok:#4E8A5A;--tinta:#3A2415;--tinta-fraca:#8B7960;--suave:#B49A79;
+  --erro:#F4A59A;
+  --serifa:"Playfair Display",Georgia,"Times New Roman",serif;
+  --sans:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --dourado:linear-gradient(165deg,var(--ouro-100),var(--ouro-300) 48%,var(--ouro-400));
+  --dourado-texto:linear-gradient(180deg,var(--ouro-100) 8%,var(--ouro-300) 55%,var(--ouro-500));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;
+  color:var(--creme-100);font:16px/1.5 var(--sans);
+  background-color:var(--escuro-900);
+  background-image:
+    radial-gradient(130% 55% at 50% -12%,rgba(227,190,124,.16),transparent 62%),
+    radial-gradient(110% 55% at 50% 112%,rgba(142,43,33,.34),transparent 66%),
+    radial-gradient(55% 38% at -12% 38%,rgba(206,154,69,.11),transparent 72%);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+}
+.pagina{flex:1;width:100%;max-width:470px;margin:0 auto;padding:18px max(20px,env(safe-area-inset-right)) 0 max(20px,env(safe-area-inset-left))}
+p{margin:0}
+h1,h2{margin:0;font-family:var(--serifa);line-height:1.15}
+h1{font-size:32px;font-weight:700;color:var(--ouro-100);margin-top:4px}
+h1:focus,h2:focus{outline:none}
+button{font:inherit;color:inherit}
+.sub{color:var(--creme-200);margin-top:8px}
+.centro{text-align:center}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+[hidden]{display:none!important}
+
+/* botões */
+.btn{
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;
+  width:100%;min-height:56px;margin-top:12px;padding:14px 20px;border-radius:15px;border:1px solid transparent;
+  font:600 17px/1.2 var(--sans);text-align:center;cursor:pointer;transition:transform .15s ease,filter .15s ease;
+}
+.btn:active{transform:scale(.98)}
+.btn:disabled{cursor:default;filter:saturate(.7)}
+.btn-ouro{background:var(--dourado);color:var(--escuro-900);box-shadow:0 12px 28px -12px rgba(206,154,69,.75),inset 0 1px 0 rgba(255,255,255,.55)}
+.btn-ouro::after{
+  content:"";position:absolute;inset:0;pointer-events:none;transform:translateX(-120%);
+  background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);
+  animation:reluz 5.5s ease-in-out infinite 1.2s;
+}
+@keyframes reluz{0%,74%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn-marrom{background:linear-gradient(180deg,var(--escuro-600),var(--escuro-700));color:var(--creme-50);border-color:rgba(227,190,124,.3);box-shadow:0 10px 24px -14px #000}
+.btn-contorno{background:rgba(28,14,6,.25);color:var(--ouro-100);border-color:rgba(227,190,124,.55)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn:focus-visible,.campo:focus-visible,.link:focus-visible,.stepper button:focus-visible{outline:3px solid var(--ouro-200);outline-offset:3px}
+.link{
+  background:none;border:0;padding:10px 4px;min-height:44px;cursor:pointer;
+  color:var(--ouro-200);font:500 15px/1.3 var(--sans);
+  text-decoration:underline;text-decoration-color:rgba(240,218,174,.4);text-underline-offset:4px;
+}
+.topo{margin:-6px 0 4px -4px}
+.selo-so{font:700 11px/1 var(--sans);letter-spacing:.12em;padding:6px 9px;border-radius:999px;background:var(--selo);color:var(--creme-50)}
+
+/* cartões */
+.cartao{position:relative;border-radius:20px;padding:22px 20px;margin-top:16px}
+.cartao-escuro{background:linear-gradient(180deg,rgba(74,46,26,.92),rgba(58,36,21,.94));border:1px solid rgba(227,190,124,.18);box-shadow:0 18px 40px -24px #000}
+.cartao-creme{background:var(--creme-50);color:var(--tinta);box-shadow:0 20px 40px -22px rgba(0,0,0,.8),inset 0 0 0 1px rgba(169,119,46,.25)}
+.cartao-ouro{background:var(--dourado);color:var(--escuro-900);box-shadow:0 16px 36px -18px rgba(206,154,69,.7)}
+.rotulo{font:600 12px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ouro-300)}
+.cartao-ouro .rotulo{color:var(--selo)}
+.rotulo-creme{font:700 12px/1.3 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--selo)}
+.dica{font-size:14px;color:var(--suave);margin-top:10px}
+.dica b{color:var(--ouro-200);letter-spacing:.06em}
+
+/* logo e banner */
+.logo{text-align:center;padding-top:6px}
+.logo h1{margin:0}
+.logo .pre{display:block;font:600 13px/1 var(--sans);letter-spacing:.42em;padding-left:.42em;color:var(--ouro-200)}
+.logo .nome{
+  display:inline-block;margin-top:6px;padding:0 .12em .06em;
+  font:italic 700 54px/1.05 var(--serifa);
+  background:var(--dourado-texto);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 14px rgba(206,154,69,.38));
+}
+.manjedoura{display:block;width:118px;height:auto;margin:2px auto 0}
+.banner{
+  position:relative;overflow:hidden;margin-top:18px;border-radius:20px;padding:34px 22px 36px;text-align:center;
+  background:linear-gradient(180deg,var(--escuro-950),#2A160A);border:1px solid rgba(227,190,124,.22);
+  box-shadow:0 20px 40px -26px #000;
+}
+.banner i{
+  position:absolute;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(247,233,200,.95) 0,rgba(227,190,124,.38) 38%,transparent 70%);
+  filter:blur(1.5px);animation:pisca var(--d,3s) ease-in-out infinite var(--a,0s);
+}
+@keyframes pisca{0%,100%{transform:scale(.78);filter:blur(1.5px) brightness(.75)}50%{transform:scale(1.18);filter:blur(1.5px) brightness(1.4)}}
+.banner p{position:relative;font:600 24px/1.25 var(--serifa);color:var(--creme-100)}
+.banner em{display:block;margin:2px 0;font-size:40px;font-weight:700;color:var(--ouro-300)}
+.atalhos{display:flex;flex-direction:column;align-items:center;margin-top:10px}
+
+/* formulários */
+label,.rotulo-campo{display:block;font-weight:600;color:var(--ouro-100);margin:0 0 8px}
+.campo{
+  display:block;width:100%;min-height:56px;padding:10px 14px;border-radius:15px;
+  border:1px solid var(--creme-200);background:var(--creme-50);color:var(--tinta);font:600 20px/1.2 var(--sans);
+}
+.campo::placeholder{color:var(--tinta-fraca);opacity:.6}
+.campo[aria-invalid="true"]{border-color:var(--erro);box-shadow:0 0 0 3px rgba(244,165,154,.4)}
+.campo-codigo{font:700 48px/1.1 var(--serifa);letter-spacing:.1em;text-align:center;text-transform:uppercase;padding:12px 6px}
+.campo-palavra{font:700 34px/1.1 var(--serifa);letter-spacing:.14em;text-align:center;text-transform:uppercase}
+.campo-numero{font:700 40px/1.1 var(--serifa);text-align:center}
+.erro{color:var(--erro);font-size:15px;margin-top:8px}
+.erro:empty{display:none}
+form label+.campo,form .stepper{margin-bottom:0}
+form .campo+.erro+label,form .dica+label,form .erro+label{margin-top:22px}
+form .btn{margin-top:22px}
+
+/* stepper */
+.stepper{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.stepper button{
+  width:56px;height:56px;flex:none;border-radius:15px;cursor:pointer;
+  border:1px solid rgba(227,190,124,.55);background:rgba(28,14,6,.4);color:var(--ouro-100);font:500 30px/1 var(--sans);
+}
+.stepper button[aria-disabled="true"]{opacity:.35;cursor:default}
+.stepper output{font:700 58px/1 var(--serifa);color:var(--ouro-200);text-align:center;min-width:2.2ch;font-variant-numeric:tabular-nums}
+.bump{display:inline-block;animation:bump .3s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{40%{transform:scale(1.24)}}
+
+/* painel */
+.codigo-gigante{
+  display:flex;justify-content:center;margin:2px 0 0;
+  font:700 min(66px,calc((min(100vw,470px) - 60px) / var(--n) / .8))/1.15 var(--serifa);letter-spacing:.05em;
+}
+.codigo-gigante span{
+  display:inline-block;padding:0 .02em;
+  background:var(--dourado-texto);-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:cai .62s cubic-bezier(.2,1.4,.4,1) both;
+}
+@keyframes cai{from{opacity:0;transform:translateY(-40px) rotate(-10deg)}}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.stat{border-radius:20px;padding:14px 6px 12px;text-align:center;background:rgba(28,14,6,.45);border:1px solid rgba(227,190,124,.2)}
+.stat b{display:block;font:700 30px/1.1 var(--serifa);color:var(--ouro-200)}
+.stat span{display:block;margin-top:4px;font-size:12.5px;line-height:1.25;color:var(--suave)}
+.passos h2{font-size:22px;color:var(--tinta);padding-right:96px}
+.passos ol{list-style:none;counter-reset:p;margin:14px 0 0;padding:0}
+.passos li{counter-increment:p;position:relative;padding-left:42px;margin-top:12px;font-size:15.5px;color:var(--escuro-700)}
+.passos li::before{
+  content:counter(p);position:absolute;left:0;top:-3px;width:30px;height:30px;border-radius:50%;
+  display:grid;place-items:center;background:var(--escuro-800);color:var(--ouro-200);font:700 15px/1 var(--serifa);
+}
+.pinheiro{position:absolute;top:-20px;right:-14px;width:180px;height:auto;pointer-events:none}
+.status{margin-top:10px;font-size:15px;color:var(--ouro-200);text-align:center}
+.status:empty{display:none}
+.url{display:block;margin-top:6px;word-break:break-all;user-select:all;color:var(--creme-100)}
+.aviso-corrente{margin-top:10px;font-size:14px;color:var(--suave);text-align:center}
+
+/* corrente */
+.aviso h2{font-size:21px;color:var(--escuro-900);margin-top:4px}
+.aviso p:last-child{margin-top:6px;font-size:15px;color:var(--escuro-800)}
+.tabela{width:100%;border-collapse:collapse;font-size:15px}
+.tabela th{font:700 11px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--escuro-600);text-align:left;padding:0 5px 8px;border-bottom:2px solid var(--creme-200)}
+.tabela td{padding:11px 5px;border-bottom:1px solid var(--creme-200);vertical-align:top}
+.tabela tr:last-child td{border-bottom:0}
+.tabela .vez{font-weight:600;color:var(--escuro-600);white-space:nowrap}
+.tabela .num{font:700 22px/1.1 var(--serifa);text-align:center;color:var(--tinta)}
+.tabela th.num{font:700 11px/1.2 var(--sans)}
+.tabela .a,.tabela .b{display:block}
+.tabela .b{font-style:italic;color:var(--escuro-600);margin-top:2px}
+
+/* envelope */
+.palco{position:relative;display:grid;place-items:center;padding-top:118px;margin-top:4px}
+.brilho{
+  position:absolute;left:50%;top:calc(118px + 44%);width:310px;height:310px;margin:-155px 0 0 -155px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(240,218,174,.5),rgba(206,154,69,.16) 46%,transparent 70%);
+  animation:pulsa 2.6s ease-in-out infinite;
+}
+@keyframes pulsa{0%,100%{transform:scale(.86);opacity:.7}50%{transform:scale(1.06);opacity:1}}
+.faisca{position:absolute;font-style:normal;font-size:var(--s,14px);color:var(--ouro-200);pointer-events:none;animation:faisca 2.4s ease-in-out infinite var(--a,0s)}
+@keyframes faisca{0%,100%{opacity:0;transform:scale(.3) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+.envelope{position:relative;width:min(76vw,290px);height:auto;overflow:visible;filter:drop-shadow(0 18px 26px rgba(0,0,0,.5))}
+.aba{transform-box:fill-box;transform-origin:50% 0%;transition:transform .42s cubic-bezier(.4,0,.2,1)}
+.lacre{transform-box:fill-box;transform-origin:50% 50%}
+.abrindo .aba{transform:scaleY(-1)}
+.abrindo .lacre{animation:estoura .3s ease-out forwards}
+@keyframes estoura{to{transform:scale(2.1);opacity:0}}
+.abrindo .brilho{animation:expande .64s ease-out forwards}
+@keyframes expande{to{transform:scale(2.4);opacity:0}}
+.abrindo .envelope{animation:decola .56s cubic-bezier(.5,0,.75,0) .1s forwards}
+@keyframes decola{to{transform:translateY(-70px) scale(1.35);opacity:0}}
+.confetes{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:50}
+.confetes i{position:absolute;top:-20px;border-radius:2px;animation:confete var(--t,1.6s) cubic-bezier(.3,.6,.5,1) both}
+@keyframes confete{to{transform:translate(var(--x,0),108vh) rotate(var(--r,540deg))}}
+
+/* minha frase */
+.abre .selo-abre{display:inline-block;font:700 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:9px 13px;border-radius:999px;background:var(--escuro-900);color:var(--ouro-200)}
+.abre p{margin-top:10px;font-size:15.5px;color:var(--escuro-800)}
+.frase-a{font:700 30px/1.22 var(--serifa);color:var(--tinta);margin:12px 0 14px}
+.frase-b{font:italic 600 27px/1.25 var(--serifa);color:var(--ouro-300);margin:12px 0 14px}
+.nota{font-size:15px;color:var(--escuro-600)}
+.nota-escura{font-size:15px;color:var(--suave)}
+.coroa-bloco{margin-top:26px;text-align:center}
+.coroa{position:relative;width:150px;height:150px;margin:0 auto}
+.coroa svg{width:100%;height:100%;overflow:visible}
+.coroa .arco{stroke-dasharray:100;animation:desenha 1.1s ease-out .15s both}
+@keyframes desenha{from{stroke-dashoffset:100}}
+.coroa .folha path{transform-box:fill-box;transform-origin:50% 50%;animation:brota .45s cubic-bezier(.2,1.4,.4,1) both}
+.coroa .folha:nth-child(1) path{animation-delay:.25s}
+.coroa .folha:nth-child(2) path{animation-delay:.33s}
+.coroa .folha:nth-child(3) path{animation-delay:.41s}
+.coroa .folha:nth-child(4) path{animation-delay:.49s}
+.coroa .folha:nth-child(5) path{animation-delay:.57s}
+.coroa .folha:nth-child(6) path{animation-delay:.65s}
+.coroa .folha:nth-child(7) path{animation-delay:.73s}
+.coroa .folha:nth-child(8) path{animation-delay:.81s}
+.coroa .folha:nth-child(9) path{animation-delay:.89s}
+.coroa .folha:nth-child(10) path{animation-delay:.97s}
+@keyframes brota{from{opacity:0;transform:scale(.1)}}
+.num-coroa{position:absolute;inset:0;display:grid;place-items:center;padding-top:4px;font:700 50px/1 var(--serifa);color:var(--ouro-200);animation:pop .6s cubic-bezier(.2,1.6,.4,1) .95s both}
+@keyframes pop{from{opacity:0;transform:scale(.3)}}
+
+/* passar o celular */
+.linha-topo{display:flex;align-items:center;justify-content:space-between;margin:-6px 0 4px -4px}
+.contador{font-size:15px;color:var(--suave)}
+.contador b{font:700 20px/1 var(--serifa);color:var(--ouro-200)}
+.confirma{margin-bottom:22px}
+.confirma p{color:var(--creme-100)}
+.dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dois .btn{margin-top:14px}
+.grande{font:700 72px/1 var(--serifa);color:var(--escuro-900);margin:6px 0}
+.ornamento{font-size:28px;color:var(--ouro-300);text-align:center}
+
+/* rodapé */
+.rodape{width:100%;max-width:470px;margin:44px auto 0;text-align:center;padding-bottom:env(safe-area-inset-bottom)}
+.versiculo{font:italic 600 17px/1.3 var(--serifa);color:var(--ouro-300)}
+.ref{margin-top:6px;font:600 11px/1 var(--sans);letter-spacing:.32em;padding-left:.32em;color:var(--suave)}
+.belem{display:block;width:100%;height:auto;margin-top:10px}
+
+/* transições */
+@keyframes sobe{from{opacity:0;transform:translateY(14px)}}
+.some{animation:some .25s ease-in forwards}
+@keyframes some{to{opacity:0;transform:translateY(-10px)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  /* sem animação, tudo fica no estado final: coroa desenhada, folhas e número visíveis */
+  .coroa .arco{stroke-dashoffset:0}
+  .coroa .folha path,.num-coroa,.codigo-gigante span{opacity:1;transform:none}
+}
+@media print{
+  body{background:#fff!important;color:#000}
+  .rodape,.nao-imprime,.topo{display:none!important}
+  .pagina{max-width:none;padding:0}
+  h1{color:#000}
+  .fade>*{animation:none!important}
+  .cartao-creme{box-shadow:none;padding:0;margin-top:12px}
+  .tabela{font-size:12pt}
+  .tabela td,.tabela th{border-color:#bbb}
+  .tabela .b,.tabela .vez,.tabela th{color:#333}
+}
+</style>
+</head>
+<body>
+<main class="pagina" id="app" tabindex="-1"></main>
+<noscript><p class="pagina centro">Este app precisa de JavaScript ligado no navegador.</p></noscript>
+
+<footer class="rodape">
+  <p class="versiculo">“Porque um menino nos nasceu…”</p>
+  <p class="ref">ISAÍAS 9:6</p>
+  <svg class="belem" viewBox="0 0 470 120" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="bSombra" gradientUnits="userSpaceOnUse" x1="0" y1="30" x2="0" y2="120">
+        <stop offset="0" stop-color="#1C0E06"/><stop offset=".55" stop-color="#1C0E06" stop-opacity=".92"/><stop offset="1" stop-color="#1C0E06" stop-opacity="0"/>
+      </linearGradient>
+      <radialGradient id="bLuz"><stop offset="0" stop-color="#F7E9C8" stop-opacity=".75"/><stop offset="1" stop-color="#E3BE7C" stop-opacity="0"/></radialGradient>
+    </defs>
+    <circle cx="252" cy="14" r="13" fill="url(#bLuz)"/>
+    <path d="M252 5l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#F0DAAE"/>
+    <g fill="url(#bSombra)">
+      <path d="M66 104C68 86 72 72 80 57l3 1C76 72 72 86 71 104z"/>
+      <g transform="translate(81 57)"><ellipse cx="13" rx="14" ry="3.2" transform="rotate(28)"/><ellipse cx="13" rx="14" ry="3.2" transform="rotate(-18)"/><ellipse cx="13" rx="13" ry="3" transform="rotate(-62)"/><ellipse cx="13" rx="13" ry="3" transform="rotate(-118)"/><ellipse cx="13" rx="14" ry="3.2" transform="rotate(-162)"/><ellipse cx="13" rx="14" ry="3.2" transform="rotate(152)"/></g>
+      <path d="M118 104V70h30v34zM118 70a15 15 0 0 1 30 0zM132 47h2v9h-2z"/>
+      <path d="M152 104V54h20v50zM152 54a10 10 0 0 1 20 0zM161 37h2v8h-2z"/>
+      <path d="M176 104V74h44v30zM173 71h50v4h-50z"/>
+      <path d="M224 104V62h56v42zM228 62a24 22 0 0 1 48 0zM251 30h2v11h-2z"/>
+      <path d="M284 104V72h30v32zM290 72a9 9 0 0 1 18 0z"/>
+      <path d="M318 104V50h16v54zM316 50l10-15 10 15z"/>
+      <path d="M338 104V77h38v27z"/>
+      <path d="M410 104C409 88 406 74 400 61l-3 1C402 74 405 88 405 104z"/>
+      <g transform="translate(399 61)"><ellipse cx="12" rx="13" ry="3" transform="rotate(24)"/><ellipse cx="12" rx="13" ry="3" transform="rotate(-22)"/><ellipse cx="12" rx="12" ry="2.8" transform="rotate(-66)"/><ellipse cx="12" rx="12" ry="2.8" transform="rotate(-114)"/><ellipse cx="12" rx="13" ry="3" transform="rotate(-158)"/><ellipse cx="12" rx="13" ry="3" transform="rotate(156)"/></g>
+      <path d="M0 120V94C50 84 110 82 160 88S262 98 320 90S420 78 470 86V120z"/>
+    </g>
+    <g fill="#E3BE7C" opacity=".7">
+      <path d="M130 80h4v6h-4zM160 64h3v5h-3zM191 82h4v6h-4zM205 82h4v6h-4zM249 72h5v7h-5zM296 81h4v6h-4zM324 62h3v5h-3zM353 85h4v5h-4z"/>
+    </g>
+  </svg>
+</footer>
+
+<script>
+"use strict";
+// ── núcleo: testes/logica.mjs extrai e testa tudo daqui até "fim do núcleo" ──
+
+/* BARALHO ─────────────────────────────────────────────────────────────────
+   Cada linha é uma frase: [metade A, que a pessoa fala; metade B, que completa].
+   Escreva as duas metades por extenso. Não gere uma a partir da outra:
+   "do seu coração" / "da sua festa" quebram qualquer gerador.
+   O tamanho do baralho é o limite de pessoas numa roda; para rodas maiores,
+   acrescente linhas. Mexer no baralho muda o sorteio de TODAS as rodas:
+   não edite com uma roda já distribuída.
+   ───────────────────────────────────────────────────────────────────────── */
+const FRASES = [
+  ["Eu sou o coração sem amor.","Eu sou o amor do seu coração."],
+  ["Eu sou o café sem açúcar.","Eu sou o açúcar do seu café."],
+  ["Eu sou o violão sem corda.","Eu sou a corda do seu violão."],
+  ["Eu sou a chave sem fechadura.","Eu sou a fechadura da sua chave."],
+  ["Eu sou a pipoca sem sal.","Eu sou o sal da sua pipoca."],
+  ["Eu sou a festa sem bolo.","Eu sou o bolo da sua festa."],
+  ["Eu sou o feijão sem arroz.","Eu sou o arroz do seu feijão."],
+  ["Eu sou a meia sem pé.","Eu sou o pé da sua meia."],
+  ["Eu sou a caneta sem tinta.","Eu sou a tinta da sua caneta."],
+  ["Eu sou o livro sem capa.","Eu sou a capa do seu livro."],
+  ["Eu sou a janela sem cortina.","Eu sou a cortina da sua janela."],
+  ["Eu sou a noite sem lua.","Eu sou a lua da sua noite."],
+  ["Eu sou o celular sem sinal.","Eu sou o sinal do seu celular."],
+  ["Eu sou a pizza sem queijo.","Eu sou o queijo da sua pizza."],
+  ["Eu sou o churrasco sem farofa.","Eu sou a farofa do seu churrasco."],
+  ["Eu sou o lápis sem borracha.","Eu sou a borracha do seu lápis."],
+  ["Eu sou o barco sem remo.","Eu sou o remo do seu barco."],
+  ["Eu sou o sapato sem cadarço.","Eu sou o cadarço do seu sapato."],
+  ["Eu sou o teclado sem mouse.","Eu sou o mouse do seu teclado."],
+  ["Eu sou a escada sem degrau.","Eu sou o degrau da sua escada."],
+  ["Eu sou a foto sem moldura.","Eu sou a moldura da sua foto."],
+  ["Eu sou a piada sem risada.","Eu sou a risada da sua piada."],
+  ["Eu sou o time sem torcida.","Eu sou a torcida do seu time."],
+  ["Eu sou o sanduíche sem recheio.","Eu sou o recheio do seu sanduíche."],
+  ["Eu sou o relógio sem ponteiro.","Eu sou o ponteiro do seu relógio."],
+  ["Eu sou a porta sem maçaneta.","Eu sou a maçaneta da sua porta."],
+  ["Eu sou o domingo sem almoço.","Eu sou o almoço do seu domingo."],
+  ["Eu sou a canção sem melodia.","Eu sou a melodia da sua canção."],
+  ["Eu sou o anel sem dedo.","Eu sou o dedo do seu anel."],
+  ["Eu sou a porca sem parafuso.","Eu sou o parafuso da sua porca."],
+  ["Eu sou a carta sem selo.","Eu sou o selo da sua carta."],
+  ["Eu sou a vela sem chama.","Eu sou a chama da sua vela."],
+  ["Eu sou a bicicleta sem pedal.","Eu sou o pedal da sua bicicleta."],
+  ["Eu sou a sopa sem colher.","Eu sou a colher da sua sopa."],
+  ["Eu sou o jardim sem flor.","Eu sou a flor do seu jardim."],
+  ["Eu sou a estrada sem placa.","Eu sou a placa da sua estrada."]
+];
+const MAX = FRASES.length;
+const ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ"; // sem O, 0, I, 1
+
+// hash cyrb53, reduzido a 32 bits
+function semente(txt) {
+  let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt.charCodeAt(i);
+    h1 = Math.imul(h1 ^ c, 2654435761);
+    h2 = Math.imul(h2 ^ c, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return (h1 ^ h2) >>> 0;
+}
+
+// mulberry32: mesmo número inicial, mesma sequência em qualquer aparelho
+function aleatorio(s) {
+  return () => {
+    s = (s + 0x6D2B79F5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function rodada(codigo, n) {
+  const rnd = aleatorio(semente(codigo.toUpperCase() + "|" + n));
+  const embaralhar = arr => {
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(rnd() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  };
+  // 1) embaralha o baralho inteiro e corta as n primeiras frases
+  const baralho = embaralhar(FRASES.map((_, i) => i)).slice(0, n).map(i => FRASES[i]);
+  // 2) embaralha os números 1..n: essa é a ordem real da corrente
+  const ordem = embaralhar(Array.from({ length: n }, (_, i) => i + 1));
+  return { baralho, ordem };
+}
+
+// posição p da corrente: ordem[p] fala a metade A da frase p,
+// e ordem[p+1] responde a metade B dela
+function papel(codigo, n, k) {
+  const { baralho, ordem } = rodada(codigo, n);
+  const p = ordem.indexOf(k);
+  return {
+    fala:          baralho[p][0],
+    resposta:      baralho[(p - 1 + n) % n][1],
+    completaMinha: ordem[(p + 1) % n],     // quem completa a minha frase: ora POR MIM
+    oroPor:        ordem[(p - 1 + n) % n], // de quem eu completei a frase: EU oro por ele
+    comeca:        p === 0
+  };
+}
+const quemComeca = (codigo, n) => rodada(codigo, n).ordem[0];
+
+// "BELEM12" -> { palavra: "BELEM", n: 12 }
+function leCodigo(txt) {
+  const m = String(txt || "").normalize("NFD").toUpperCase().replace(/[^A-Z0-9]/g, "")
+            .match(/^([A-Z]{2,6})(\d{1,2})$/);
+  if (!m) return null;
+  const n = parseInt(m[2], 10);
+  if (!n || n < 2 || n > MAX) return null;
+  return { palavra: m[1], n };
+}
+// ── fim do núcleo ──
+
+/* ───────────────────────── interface ───────────────────────── */
+const app = document.getElementById("app");
+const $ = s => app.querySelector(s);
+const CHAVE = "amigo-de-oracao", CHAVE_ANF = "amigo-de-oracao:anfitriao";
+const E = {};          // dados da tela atual
+let primeira = true;
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const ler = k => { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } };
+const grava = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* modo privado: segue sem salvar */ } };
+const reduz = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+const vibra = p => { try { navigator.vibrate && navigator.vibrate(p); } catch { /* sem vibração */ } };
+const palavraAleatoria = () => Array.from(crypto.getRandomValues(new Uint32Array(4)), v => ALFABETO[v % ALFABETO.length]).join("");
+const soLetras = s => s.normalize("NFD").toUpperCase().replace(/[^A-Z]/g, "");
+
+function salvo() {
+  const s = ler(CHAVE), c = s && leCodigo(s.codigo);
+  return c && c.palavra + c.n === s.codigo && Number.isInteger(s.k) && s.k >= 1 && s.k <= c.n ? { ...s, n: c.n } : null;
+}
+function anfitriao() {
+  const c = leCodigo(ler(CHAVE_ANF));
+  return c && { codigo: c.palavra + c.n, n: c.n };
+}
+
+function ir(tela, dados = {}) {
+  Object.assign(E, dados);
+  app.innerHTML = `<div class="fade">${TELAS[tela]()}</div>`;
+  if (TELAS["pos_" + tela]) TELAS["pos_" + tela]();
+  escalona();
+  window.scrollTo(0, 0);
+  if (!primeira) { const h = app.querySelector("h1"); if (h) h.focus({ preventScroll: true }); }
+  primeira = false;
+}
+function escalona() {
+  if (reduz()) return;
+  app.querySelectorAll(".fade > *").forEach((el, i) => {
+    if (el.hasAttribute("data-sem-anim")) return;
+    el.style.animation = "sobe .52s both";
+    el.style.animationDelay = (i * 0.058).toFixed(3) + "s";
+  });
+}
+// a tela atual sai antes da próxima entrar
+function troca(fn) {
+  if (reduz()) return fn();
+  app.firstElementChild.classList.add("some");
+  setTimeout(fn, 250);
+}
+function erro(campo, msg) {
+  document.getElementById(campo.id + "-erro").textContent = msg;
+  campo.setAttribute("aria-invalid", msg ? "true" : "false");
+}
+function ligaStepper(aoMudar) {
+  const out = $("#qtd"), menos = $("#menos"), mais = $("#mais");
+  const pinta = () => {
+    out.textContent = E.n;
+    menos.setAttribute("aria-disabled", E.n <= 2);
+    mais.setAttribute("aria-disabled", E.n >= MAX);
+  };
+  const muda = d => {
+    const v = Math.min(MAX, Math.max(2, E.n + d));
+    if (v === E.n) return;
+    E.n = v;
+    pinta();
+    if (aoMudar) aoMudar();
+    out.classList.remove("bump"); void out.offsetWidth; out.classList.add("bump");
+    vibra(8);
+  };
+  menos.onclick = () => muda(-1);
+  mais.onclick = () => muda(1);
+  pinta();
+}
+async function copiar(txt) {
+  try { await navigator.clipboard.writeText(txt); return true; } catch { /* tenta o jeito antigo */ }
+  const t = document.createElement("textarea");
+  t.value = txt; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;opacity:0";
+  document.body.append(t); t.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch { /* sem cópia */ }
+  t.remove();
+  return ok;
+}
+function confete() {
+  const box = document.createElement("div");
+  box.className = "confetes"; box.setAttribute("aria-hidden", "true");
+  const cores = ["#F0DAAE", "#E3BE7C", "#CE9A45", "#8E2B21", "#FAF3E6", "#4E8A5A"];
+  for (let i = 0; i < 38; i++) {
+    const c = document.createElement("i"), r = Math.random;
+    c.style.cssText = `left:${(r() * 100).toFixed(1)}%;width:${6 + (r() * 5 | 0)}px;height:${10 + (r() * 8 | 0)}px;` +
+      `background:${cores[i % cores.length]};--x:${(r() * 140 - 70) | 0}px;--r:${(r() * 900 - 450) | 0}deg;` +
+      `--t:${(1.3 + r() * 1.1).toFixed(2)}s;animation-delay:${(r() * .25).toFixed(2)}s`;
+    box.append(c);
+  }
+  document.body.append(box);
+  setTimeout(() => box.remove(), 2900);
+}
+
+/* ───────────── desenhos ───────────── */
+const SVG_MANJEDOURA = `
+<svg class="manjedoura" viewBox="0 0 140 96" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="mOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E9C8"/><stop offset=".55" stop-color="#E3BE7C"/><stop offset="1" stop-color="#A9772E"/></linearGradient>
+    <radialGradient id="mLuz"><stop offset="0" stop-color="#F7E9C8" stop-opacity=".85"/><stop offset="1" stop-color="#E3BE7C" stop-opacity="0"/></radialGradient>
+  </defs>
+  <circle cx="70" cy="19" r="22" fill="url(#mLuz)"/>
+  <path d="M70 3l3.4 12.6L86 19l-12.6 3.4L70 35l-3.4-12.6L54 19l12.6-3.4z" fill="url(#mOuro)"/>
+  <g fill="url(#mOuro)">
+    <rect x="44" y="60" width="5" height="32" rx="2.5" transform="rotate(-24 46.5 76)"/>
+    <rect x="44" y="60" width="5" height="32" rx="2.5" transform="rotate(24 46.5 76)"/>
+    <rect x="91" y="60" width="5" height="32" rx="2.5" transform="rotate(-24 93.5 76)"/>
+    <rect x="91" y="60" width="5" height="32" rx="2.5" transform="rotate(24 93.5 76)"/>
+  </g>
+  <g fill="#F0DAAE">
+    <ellipse cx="44" cy="58" rx="9" ry="2" transform="rotate(-20 44 58)"/>
+    <ellipse cx="96" cy="58" rx="9" ry="2" transform="rotate(18 96 58)"/>
+    <ellipse cx="88" cy="55" rx="8" ry="1.8" transform="rotate(-12 88 55)"/>
+  </g>
+  <ellipse cx="73" cy="54" rx="16" ry="7" fill="#FAF3E6"/>
+  <circle cx="56" cy="52" r="6" fill="#F0DAAE"/>
+  <path d="M34 58h72l-9 17H43z" fill="url(#mOuro)"/>
+</svg>`;
+
+const SVG_ENVELOPE = `
+<svg class="envelope" viewBox="0 0 240 170" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="eCorpo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E9C8"/><stop offset="1" stop-color="#CE9A45"/></linearGradient>
+    <linearGradient id="eAba" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0DAAE"/><stop offset="1" stop-color="#E3BE7C"/></linearGradient>
+    <linearGradient id="eDobra" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#CE9A45"/><stop offset="1" stop-color="#A9772E"/></linearGradient>
+    <radialGradient id="eLacre" cx=".38" cy=".34"><stop offset="0" stop-color="#C24A3C"/><stop offset=".6" stop-color="#8E2B21"/><stop offset="1" stop-color="#5E1A13"/></radialGradient>
+  </defs>
+  <rect x="4" y="4" width="232" height="162" rx="12" fill="url(#eCorpo)"/>
+  <path d="M5 12L112 96L5 160z" fill="url(#eDobra)" opacity=".28"/>
+  <path d="M235 12L128 96L235 160z" fill="url(#eDobra)" opacity=".28"/>
+  <path d="M8 166L120 84L232 166z" fill="url(#eDobra)" opacity=".42"/>
+  <g class="aba"><path d="M6 6Q6 4 9 4H231Q234 4 234 6L125 97Q120 101 115 97Z" fill="url(#eAba)" stroke="#A9772E" stroke-opacity=".45"/></g>
+  <g class="lacre">
+    <circle cx="120" cy="95" r="21" fill="url(#eLacre)"/>
+    <circle cx="120" cy="95" r="16" fill="none" stroke="#F3C4B5" stroke-opacity=".35" stroke-width="1.2"/>
+    <path d="M120 83l2.6 9.4L132 95l-9.4 2.6L120 107l-2.6-9.4L108 95l9.4-2.6z" fill="#F0DAAE"/>
+  </g>
+</svg>`;
+
+const ICONE_CARTA = `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5zm2.2-.5L12 11.3 18.8 6zM19 7.9l-6.4 5a1 1 0 0 1-1.2 0L5 7.9v9.6c0 .3.2.5.5.5h13c.3 0 .5-.2.5-.5z"/></svg>`;
+
+const LUZES = [
+  [7, 16, 44, 3.4, 0], [80, 10, 34, 2.8, -.8], [88, 62, 52, 4.1, -1.6], [14, 70, 30, 3, -2.2],
+  [48, 4, 22, 2.5, -.4], [64, 82, 26, 3.6, -1.1], [30, 40, 16, 2.2, -1.9], [72, 38, 14, 2.7, -.2]
+].map(([x, y, t, d, a]) => `<i style="left:${x}%;top:${y}%;width:${t}px;height:${t}px;--d:${d}s;--a:${a}s"></i>`).join("");
+
+const FAISCAS = [[8, 40, 16, 0], [86, 34, 13, -.7], [18, 78, 11, -1.3], [80, 82, 15, -1.9], [50, 12, 12, -.4], [93, 60, 10, -1.6], [4, 62, 12, -2.1]]
+  .map(([x, y, s, a]) => `<i class="faisca" aria-hidden="true" style="left:${x}%;top:${y}%;--s:${s}px;--a:${a}s">✦</i>`).join("");
+
+// ramo de pinheiro: folhas preenchidas (elipses) ao longo de um caule curvo
+function pinheiro() {
+  const P = [[158, 2], [122, 12], [64, 46]];
+  const em = (t, d) => (1 - t) ** 2 * P[0][d] + 2 * (1 - t) * t * P[1][d] + t * t * P[2][d];
+  const dir = (t, d) => 2 * (1 - t) * (P[1][d] - P[0][d]) + 2 * t * (P[2][d] - P[1][d]);
+  const verdes = ["#2F5B3A", "#3E7049", "#4E8A5A"];
+  let folhas = "";
+  for (let i = 0; i <= 20; i++) {
+    const t = .04 + i * .046, x = em(t, 0), y = em(t, 1);
+    const ang = Math.atan2(dir(t, 1), dir(t, 0)) * 180 / Math.PI;
+    const tam = 13 - t * 5;
+    for (const [lado, abre] of [[-1, 48], [1, 48], [-1, 74], [1, 74]]) {
+      const a = ang + lado * abre, r = a * Math.PI / 180;
+      const cx = x + Math.cos(r) * tam * .5, cy = y + Math.sin(r) * tam * .5;
+      folhas += `<ellipse cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" rx="${(tam / 2).toFixed(1)}" ry="1.55" transform="rotate(${a.toFixed(0)} ${cx.toFixed(1)} ${cy.toFixed(1)})" fill="${verdes[(i + (abre > 60 ? 1 : 0)) % 3]}"/>`;
+    }
+  }
+  const frutas = [[.42, 4, 6], [.46, -3, 9], [.5, 5, 11], [.8, -2, 7], [.84, 6, 9]].map(([t, dx, dy]) => {
+    const x = em(t, 0) + dx, y = em(t, 1) + dy;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#A3352B"/><circle cx="${(x - 1.1).toFixed(1)}" cy="${(y - 1.2).toFixed(1)}" r="1" fill="#F3C4B5" opacity=".8"/>`;
+  }).join("");
+  return `<svg class="pinheiro" viewBox="0 0 170 74" aria-hidden="true" focusable="false">
+    <path d="M${P[0]}Q${P[1]} ${P[2]}" fill="none" stroke="#5E3C23" stroke-width="2.6" stroke-linecap="round"/>${folhas}${frutas}</svg>`;
+}
+
+// coroa de louros: um ramo desenhado e espelhado; cada par de folhas brota por nth-child
+function coroa(k) {
+  const cx = 80, cy = 80, r = 56, rad = g => g * Math.PI / 180;
+  const ponto = g => `${(cx + r * Math.cos(rad(g))).toFixed(1)} ${(cy + r * Math.sin(rad(g))).toFixed(1)}`;
+  // folha pontuda com a base na origem; rotate(g) a alinha com o ramo, ±38° a abre para fora/dentro
+  const folha = giro => `<g transform="rotate(${giro.toFixed(0)})"><path d="M0 0Q5 6 0 14Q-5 6 0 0Z"/></g>`;
+  let folhas = "";
+  for (let i = 0; i < 10; i++) {
+    const g = 106 + i * 15;
+    folhas += `<g class="folha" transform="translate(${ponto(g)})">${folha(g - 38)}${folha(g + 38)}${i === 9 ? folha(g + 4) : ""}</g>`;
+  }
+  const ramo = `<path class="arco" pathLength="100" d="M${ponto(100)}A${r} ${r} 0 0 1 ${ponto(250)}" fill="none" stroke="url(#cOuro)" stroke-width="2.2" stroke-linecap="round"/><g class="ramo" fill="url(#cOuro)">${folhas}</g>`;
+  return `<div class="coroa">
+    <svg viewBox="0 0 160 160" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="cOuro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F7E9C8"/><stop offset=".5" stop-color="#E3BE7C"/><stop offset="1" stop-color="#A9772E"/></linearGradient></defs>
+      ${ramo}<g transform="translate(160 0) scale(-1 1)">${ramo}</g>
+      <circle cx="75" cy="139" r="3.6" fill="#A3352B"/><circle cx="85" cy="139" r="3.6" fill="#A3352B"/>
+    </svg>
+    <b class="num-coroa"><span class="sr">Seu número: </span>${k}</b>
+  </div>`;
+}
+
+const voltar = (tela, txt) => `<p class="topo"><button type="button" class="link" data-ir="${tela}">← ${txt}</button></p>`;
+
+const cartoes = p => `
+  <section class="cartao cartao-creme">
+    <h2 class="rotulo-creme">Você vai dizer</h2>
+    <p class="frase-a">${esc(p.fala)}</p>
+    <p class="nota">Levante e fale bem alto. Quem responder está dizendo que completa você — e é essa pessoa que vai te levar em oração.</p>
+  </section>
+  <section class="cartao cartao-escuro">
+    <h2 class="rotulo">Você vai responder</h2>
+    <p class="frase-b">${esc(p.resposta)}</p>
+    <p class="nota-escura">Quando ouvir a frase que combina com essa, levante e responda. Essa pessoa é por quem você vai orar.</p>
+  </section>`;
+
+function msgCodigo(txt) {
+  const limpo = String(txt).normalize("NFD").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  if (!limpo) return "Digite o código da roda, por exemplo BELEM12.";
+  const m = limpo.match(/^[A-Z]{2,6}(\d{1,2})$/);
+  if (m) {
+    const q = +m[1];
+    return `Esse código é de uma roda com ${q} ${q === 1 ? "pessoa" : "pessoas"}, mas uma roda tem de 2 a ${MAX}. Confira com quem conduz.`;
+  }
+  return "O código tem de 2 a 6 letras seguidas do total de pessoas, como BELEM12. Confira com quem conduz.";
+}
+
+/* ───────────── telas ───────────── */
+const TELAS = {
+  inicio() {
+    const s = salvo(), a = anfitriao();
+    return `
+    <header class="logo">
+      <h1 tabindex="-1"><span class="pre">À MESA COM</span><span class="nome">Jesus</span></h1>
+      ${SVG_MANJEDOURA}
+    </header>
+    <section class="banner" aria-label="Amigo de oração">${LUZES}
+      <p>A magia do <em>amigo oculto</em> começa aqui</p>
+    </section>
+    <button type="button" class="btn btn-ouro" data-ir="criar">Criar uma roda</button>
+    <button type="button" class="btn btn-marrom" data-ir="entrar">Entrar numa roda</button>
+    <button type="button" class="btn btn-contorno" data-ir="celular">Passar um celular só</button>
+    ${s || a ? `<p class="atalhos">
+      ${s ? `<button type="button" class="link" id="minha-frase">Ver a minha frase (nº ${s.k} da roda ${esc(s.codigo)})</button>` : ""}
+      ${a ? `<button type="button" class="link" id="meu-painel">Voltar ao painel da roda ${esc(a.codigo)}</button>` : ""}
+    </p>` : ""}`;
+  },
+  pos_inicio() {
+    const s = salvo(), a = anfitriao();
+    if (s) $("#minha-frase").onclick = () => ir(s.revelado ? "frase" : "envelope", s);
+    if (a) $("#meu-painel").onclick = () => ir("painel", a);
+  },
+
+  criar() {
+    E.n = Math.min(12, MAX);
+    const palavra = palavraAleatoria();
+    return `
+    ${voltar("inicio", "Início")}
+    <h1 tabindex="-1">Criar a roda</h1>
+    <p class="sub">Cada pessoa vai receber um número, de 1 até o total da roda.</p>
+    <form id="f" class="cartao cartao-escuro" novalidate>
+      <p class="rotulo-campo" id="qtd-l">Quantas pessoas?</p>
+      <div class="stepper" role="group" aria-labelledby="qtd-l">
+        <button type="button" id="menos" aria-label="Uma pessoa a menos">−</button>
+        <output id="qtd" aria-live="polite">${E.n}</output>
+        <button type="button" id="mais" aria-label="Uma pessoa a mais">+</button>
+      </div>
+      <p class="dica">De 2 a ${MAX} pessoas, uma frase diferente para cada.</p>
+      <label for="palavra">Palavra da roda</label>
+      <input id="palavra" class="campo campo-palavra" value="${palavra}" maxlength="6" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="palavra-dica palavra-erro">
+      <p class="erro" id="palavra-erro"></p>
+      <p class="dica" id="palavra-dica">De 2 a 6 letras. O código da roda vai ser <b id="previa">${palavra}${E.n}</b>.</p>
+      <button class="btn btn-ouro">Criar a roda</button>
+    </form>`;
+  },
+  pos_criar() {
+    const pal = $("#palavra"), previa = $("#previa");
+    const mostra = () => { previa.textContent = (pal.value || "…") + E.n; };
+    ligaStepper(mostra);
+    pal.oninput = () => {
+      const v = soLetras(pal.value).slice(0, 6);
+      if (v !== pal.value) pal.value = v;
+      mostra();
+      erro(pal, "");
+    };
+    $("#f").onsubmit = e => {
+      e.preventDefault();
+      if (pal.value.length < 2) { erro(pal, "A palavra precisa ter pelo menos 2 letras."); return pal.focus(); }
+      const codigo = pal.value + E.n;
+      grava(CHAVE_ANF, codigo);
+      ir("painel", { codigo, n: E.n });
+    };
+  },
+
+  painel() {
+    const { codigo, n } = E;
+    const letras = [...codigo].map((c, i) => `<span style="animation-delay:${(.12 + i * .085).toFixed(3)}s">${esc(c)}</span>`).join("");
+    return `
+    ${voltar("inicio", "Início")}
+    <p class="rotulo centro">A roda está pronta · código</p>
+    <h1 tabindex="-1" class="codigo-gigante" style="--n:${codigo.length}" aria-label="Código da roda: ${esc(codigo)}">${letras}</h1>
+    <div class="stats">
+      <div class="stat"><b>${n}</b><span>pessoas</span></div>
+      <div class="stat"><b>${quemComeca(codigo, n)}</b><span>começa no nº</span></div>
+      <div class="stat"><b>${MAX}</b><span>frases no baralho</span></div>
+    </div>
+    <section class="cartao cartao-creme passos">
+      ${pinheiro()}
+      <h2>Como conduzir</h2>
+      <ol>
+        <li>Mande o link da roda no grupo ou dite o código <b>${esc(codigo)}</b>.</li>
+        <li>Dê um número de 1 a ${n} para cada pessoa, sem repetir.</li>
+        <li>Cada um entra com o código e o seu número e revela a frase sem mostrar para ninguém.</li>
+        <li>Quem receber “Você abre a roda” levanta e fala a sua frase bem alto.</li>
+        <li>Quem tiver a frase que completa levanta, responde e logo em seguida fala a própria frase.</li>
+        <li>A corrente segue até voltar a quem começou. Cada um ora pela pessoa cuja frase completou.</li>
+      </ol>
+    </section>
+    <button type="button" class="btn btn-ouro" id="copiar">Copiar o link da roda</button>
+    <p class="status" id="copiado" role="status"></p>
+    <button type="button" class="btn btn-marrom" id="minha">${ICONE_CARTA} Pegar a minha frase</button>
+    <button type="button" class="btn btn-contorno" data-ir="corrente">Ver a corrente <span class="selo-so">SÓ VOCÊ</span></button>
+    <p class="aviso-corrente">A corrente mostra quem ora por quem. Deixe essa tela só com quem conduz — se alguém da roda vir, acaba a surpresa.</p>`;
+  },
+  pos_painel() {
+    $("#copiar").onclick = async () => {
+      const url = location.href.split("#")[0] + "#r=" + E.codigo;
+      const ok = await copiar(url);
+      $("#copiado").innerHTML = ok
+        ? "Link copiado. É só colar no grupo da roda."
+        : `Não deu para copiar sozinho. Copie este link:<span class="url">${esc(url)}</span>`;
+    };
+    $("#minha").onclick = () => ir("entrar", { convite: E.codigo });
+  },
+
+  corrente() {
+    const { codigo, n } = E, { baralho, ordem } = rodada(codigo, n);
+    const linhas = ordem.map((quem, p) => `
+      <tr><td class="vez">${p + 1}ª</td><td class="num">${quem}</td>
+      <td><span class="a">${esc(baralho[p][0])}</span><span class="b">${esc(baralho[p][1])}</span></td>
+      <td class="num">${ordem[(p + 1) % n]}</td></tr>`).join("");
+    return `
+    ${voltar("painel", "Painel")}
+    <section class="cartao cartao-ouro aviso nao-imprime">
+      <p class="rotulo">✦ Só para quem conduz</p>
+      <h2>Não mostre esta tela para a roda</h2>
+      <p>Quem completa uma frase ora por quem falou. Use para conferir a roda ou socorrer quem ficar sem celular.</p>
+    </section>
+    <h1 tabindex="-1" style="margin-top:22px">A corrente da roda ${esc(codigo)}</h1>
+    <div class="cartao cartao-creme">
+      <table class="tabela">
+        <caption class="sr">Ordem da roda: quem fala, a frase com a resposta, e quem completa.</caption>
+        <thead><tr><th scope="col">Vez</th><th scope="col" class="num">Fala</th><th scope="col">Frase e resposta</th><th scope="col" class="num">Compl.</th></tr></thead>
+        <tbody>${linhas}</tbody>
+      </table>
+    </div>
+    <button type="button" class="btn btn-contorno nao-imprime" id="imprimir">Imprimir a corrente</button>`;
+  },
+  pos_corrente() {
+    $("#imprimir").onclick = () => window.print();
+  },
+
+  entrar() {
+    return `
+    ${voltar("inicio", "Início")}
+    <h1 tabindex="-1">Entrar na roda</h1>
+    <p class="sub">Use o código que quem conduz passou e o número que você recebeu.</p>
+    <form id="f" class="cartao cartao-escuro" novalidate>
+      <label for="codigo">Código da roda</label>
+      <input id="codigo" class="campo campo-codigo" value="${esc(E.convite || "")}" placeholder="BELEM12" maxlength="16" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" aria-describedby="codigo-erro">
+      <p class="erro" id="codigo-erro"></p>
+      <label for="numero">O seu número</label>
+      <input id="numero" class="campo campo-numero" inputmode="numeric" pattern="[0-9]*" maxlength="3" autocomplete="off" aria-describedby="numero-erro">
+      <p class="erro" id="numero-erro"></p>
+      <button class="btn btn-ouro">Entrar</button>
+    </form>`;
+  },
+  pos_entrar() {
+    const cod = $("#codigo"), num = $("#numero");
+    const ajusta = () => {
+      const t = cod.value.length;
+      cod.style.fontSize = (t <= 6 ? 48 : t === 7 ? 42 : t === 8 ? 36 : 30) + "px";
+    };
+    cod.oninput = () => { ajusta(); erro(cod, ""); };
+    num.oninput = () => erro(num, "");
+    ajusta();
+    $("#f").onsubmit = e => {
+      e.preventDefault();
+      const c = leCodigo(cod.value), bruto = num.value.trim();
+      erro(cod, c ? "" : msgCodigo(cod.value));
+      if (!/^\d+$/.test(bruto)) erro(num, "Digite o número que você recebeu, só com algarismos.");
+      else if (c && (+bruto < 1 || +bruto > c.n)) erro(num, `Nesta roda os números vão de 1 a ${c.n}.`);
+      else erro(num, "");
+      const invalido = app.querySelector('[aria-invalid="true"]');
+      if (invalido) return invalido.focus();
+      const s = { codigo: c.palavra + c.n, n: c.n, k: +bruto, revelado: false };
+      grava(CHAVE, s);
+      ir("envelope", s);
+    };
+  },
+
+  envelope() {
+    return `
+    <h1 tabindex="-1" class="centro">A sua frase está esperando</h1>
+    <p class="sub centro">Roda ${esc(E.codigo)} · número ${E.k}</p>
+    <div class="palco" id="palco" data-sem-anim>
+      <div class="brilho"></div>
+      ${FAISCAS}
+      ${SVG_ENVELOPE}
+    </div>
+    <button type="button" class="btn btn-ouro" id="revelar">Revelar minha frase</button>
+    <p class="dica centro">Abra quando quiser, longe dos olhos da roda.</p>`;
+  },
+  pos_envelope() {
+    $("#revelar").onclick = () => {
+      $("#revelar").disabled = true;
+      const fim = () => {
+        grava(CHAVE, { codigo: E.codigo, n: E.n, k: E.k, revelado: true });
+        ir("frase");
+      };
+      vibra([12, 60, 22]);
+      if (reduz()) return fim();
+      $("#palco").classList.add("abrindo");
+      setTimeout(confete, 380);
+      setTimeout(fim, 640);
+    };
+  },
+
+  frase() {
+    // só fala, resposta e comeca chegam à tela: quem ora por quem fica em segredo
+    const { fala, resposta, comeca } = papel(E.codigo, E.n, E.k);
+    return `
+    ${comeca ? `<section class="cartao cartao-ouro abre">
+      <span class="selo-abre">✦ Você abre a roda</span>
+      <p>Quando todos estiverem prontos, é você quem levanta primeiro e fala a sua frase.</p>
+    </section>` : ""}
+    <h1 tabindex="-1" class="sr">A sua frase</h1>
+    ${cartoes({ fala, resposta })}
+    <div class="coroa-bloco">
+      ${coroa(E.k)}
+      <p class="dica">Seu número na roda ${esc(E.codigo)}</p>
+    </div>
+    <p class="centro"><button type="button" class="link" data-ir="inicio">← Início</button></p>`;
+  },
+
+  celular() {
+    E.n = Math.min(12, MAX);
+    return `
+    ${voltar("inicio", "Início")}
+    <h1 tabindex="-1">Passar um celular só</h1>
+    <p class="sub">O celular passa de mão em mão: cada pessoa vê as suas frases, decora e passa para a próxima.</p>
+    <div class="cartao cartao-escuro">
+      <p class="rotulo-campo" id="qtd-l">Quantas pessoas?</p>
+      <div class="stepper" role="group" aria-labelledby="qtd-l">
+        <button type="button" id="menos" aria-label="Uma pessoa a menos">−</button>
+        <output id="qtd" aria-live="polite">${E.n}</output>
+        <button type="button" id="mais" aria-label="Uma pessoa a mais">+</button>
+      </div>
+      <p class="dica">Combine antes quem é a pessoa 1, a 2, a 3… e passe nessa ordem.</p>
+      <button type="button" class="btn btn-ouro" id="comecar">Começar pela pessoa 1</button>
+    </div>`;
+  },
+  pos_celular() {
+    ligaStepper();
+    $("#comecar").onclick = () => ir("vez", { codigo: palavraAleatoria() + E.n, n: E.n, k: 1 });
+  },
+
+  vez() {
+    const { codigo, n, k } = E, { fala, resposta } = papel(codigo, n, k);
+    return `
+    <div class="linha-topo">
+      <button type="button" class="link" id="sair">← Início</button>
+      <p class="contador">pessoa <b>${k}</b> de ${n}</p>
+    </div>
+    <div class="cartao cartao-escuro confirma" id="confirma" hidden>
+      <p>Sair agora perde esta rodada: as frases teriam que ser passadas de novo, para todos. Quer mesmo sair?</p>
+      <div class="dois">
+        <button type="button" class="btn btn-contorno" id="ficar">Continuar</button>
+        <button type="button" class="btn btn-marrom" id="sair-sim">Sair</button>
+      </div>
+    </div>
+    <h1 tabindex="-1">Pessoa ${k}, é a sua vez</h1>
+    <div id="cobre">
+      <p class="sub">Pegue o celular e veja se ninguém está olhando.</p>
+      <button type="button" class="btn btn-ouro" id="mostrar">Mostrar as minhas frases</button>
+    </div>
+    <div id="frases" hidden>
+      ${cartoes({ fala, resposta })}
+      <button type="button" class="btn btn-ouro" id="decorei">Decorei, passar adiante</button>
+    </div>`;
+  },
+  pos_vez() {
+    const conf = $("#confirma");
+    $("#sair").onclick = () => { conf.hidden = false; $("#ficar").focus(); };
+    $("#ficar").onclick = () => { conf.hidden = true; $("#sair").focus(); };
+    $("#sair-sim").onclick = () => ir("inicio");
+    $("#mostrar").onclick = () => { $("#cobre").hidden = true; $("#frases").hidden = false; $("#frases h2").setAttribute("tabindex", "-1"); $("#frases h2").focus(); };
+    $("#decorei").onclick = () => troca(() => E.k < E.n ? ir("vez", { k: E.k + 1 }) : ir("fim"));
+  },
+
+  fim() {
+    return `
+    <p class="ornamento" aria-hidden="true">✦</p>
+    <h1 tabindex="-1" class="centro">Todos já têm a sua frase</h1>
+    <p class="sub centro">Devolva o celular para quem conduz.</p>
+    <section class="cartao cartao-ouro centro">
+      <p class="rotulo">A roda começa no número</p>
+      <p class="grande">${quemComeca(E.codigo, E.n)}</p>
+      <p>Essa pessoa levanta primeiro e fala a sua frase. Quem completar responde e fala a própria frase em seguida.</p>
+    </section>
+    <button type="button" class="btn btn-contorno" data-ir="inicio">Voltar ao início</button>`;
+  }
+};
+
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-ir]");
+  if (b) ir(b.dataset.ir);
+});
+
+// abertura: link de convite (#r=BELEM12), frase salva, ou início
+(() => {
+  const s = salvo(), h = /^#r=(.+)$/.exec(location.hash);
+  const c = h && leCodigo(h[1]);
+  if (s && (!h || (c && c.palavra + c.n === s.codigo))) return ir(s.revelado ? "frase" : "envelope", s);
+  if (h) return ir("entrar", { convite: c ? c.palavra + c.n : h[1] });
+  ir("inicio");
+})();
+</script>
+</body>
+</html>
