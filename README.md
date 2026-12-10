@@ -1,8 +1,8 @@
 # À Mesa com Jesus — Amigo de Oração
 
 Uma brincadeira de Natal para a roda da igreja, cada um no próprio celular. Cada pessoa recebe **metade de uma frase**
-("Eu sou o coração sem amor."). Ela levanta e fala a sua metade em voz alta, e quem tiver a metade que completa
-("Eu sou o amor do seu coração.") levanta e responde. **Quem completa a frase vai orar por quem falou.** Logo depois,
+("Eu sou o miojo sem tempero."). Ela levanta e fala a sua metade em voz alta, e quem tiver a metade que completa
+("Eu sou o tempero do seu miojo.") levanta e responde. **Quem completa a frase vai orar por quem falou.** Logo depois,
 quem respondeu fala a própria frase, e assim a corrente segue até voltar a quem começou. Todo mundo ora por exatamente
 uma pessoa e é orado por exatamente uma.
 
@@ -29,7 +29,8 @@ sem conversar entre si, e a roda não começa no número 1 nem segue a numeraç�
 
 Quem abre o link da roda cai em **Entrar na roda**, com o código já preenchido, e digita o próprio número. Como o
 sorteio é sempre o mesmo para o mesmo código, a pessoa recebe de novo a mesma frase. **Sair da roda**, embaixo da
-frase, apaga a frase do celular; para voltar, basta entrar de novo com o código e o número.
+frase, apaga a frase do celular; para voltar, basta entrar de novo com o código e o número. Quem digitou o código ou o
+número errado toca em **Não é a minha roda**, na tela do envelope, e volta para Entrar com o código já preenchido.
 
 ## Como editar ou aumentar a lista de frases
 
@@ -62,3 +63,9 @@ O teste de navegador usa o Google Chrome instalado no computador.
 4. Depois de um ou dois minutos, o site fica em `https://SEU_USUARIO.github.io/NOME_DO_REPOSITORIO/`.
 
 O `index.html` também funciona sozinho: dá para abrir o arquivo direto no navegador, sem publicar.
+
+## Como rodar no computador, para os celulares do mesmo Wi-Fi
+
+No Windows, dê dois cliques no `Iniciar.bat` (precisa do [Python](https://www.python.org)). Ele abre o app no navegador
+e mostra o endereço, por exemplo `http://192.168.0.3:8000/`, que os celulares no mesmo Wi-Fi abrem. Se o Windows
+perguntar, permita o Python na rede privada. Para parar, Ctrl+C na janela preta.
